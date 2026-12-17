@@ -1,0 +1,114 @@
+/* Lanternshark Games: one neutral look for every page. Each game brings its colours only through its own art. */
+:root {
+  --bg: #fbfbfd;
+  --surface: #ffffff;
+  --text: #15171c;
+  --muted: #5c6270;
+  --line: #e7e8ec;
+  --accent: #3b5bdb;
+  --accent-soft: #edf1ff;
+  --chip: #f2f3f6;
+  --shadow: 0 1px 2px rgba(20, 22, 30, 0.05), 0 8px 24px rgba(20, 22, 30, 0.06);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+/* one language at a time: <html class="vi"> shows the Vietnamese blocks */
+html:not(.vi) .vi, html.vi .en { display: none !important; }
+
+/* header */
+.top { border-bottom: 1px solid var(--line); background: var(--bg); }
+.top .wrap { display: flex; align-items: center; height: 64px; gap: 28px; }
+.brand { display: flex; align-items: center; flex: none; }
+.brand img { height: 34px; width: auto; display: block; }
+.top nav { display: flex; gap: 22px; color: var(--muted); font-size: 15px; }
+.top nav a:hover, .top nav a.on { color: var(--text); }
+.top nav a.on { font-weight: 600; }
+.lang { margin-left: auto; display: flex; border: 1px solid var(--line); border-radius: 99px; overflow: hidden; font-size: 13px; }
+.lang button { border: 0; background: none; padding: 4px 11px; color: var(--muted); font: inherit; cursor: pointer; }
+html:not(.vi) .lang [data-lang="en"], html.vi .lang [data-lang="vi"] { background: var(--text); color: var(--bg); font-weight: 600; }
+
+/* home */
+.hero { padding: 72px 0 40px; }
+.hero h1 { font-size: 44px; line-height: 1.12; letter-spacing: -0.025em; margin: 0 0 14px; max-width: 680px; }
+.hero p { color: var(--muted); font-size: 18px; margin: 0; max-width: 580px; }
+.sec { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 32px 0 16px; font-weight: 600; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; padding-bottom: 64px; }
+.card { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+a.card:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(20, 22, 30, 0.06), 0 14px 32px rgba(20, 22, 30, 0.1); }
+.card .art { height: 150px; background: center / cover no-repeat; }
+.card .body { padding: 0 20px 20px; }
+.card .icon { width: 64px; height: 64px; border-radius: 16px; margin-top: -32px; border: 3px solid var(--surface); display: block; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); position: relative; }
+.card h3 { margin: 10px 0 2px; font-size: 20px; letter-spacing: -0.01em; }
+.card p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+.card.next { display: grid; place-items: center; text-align: center; min-height: 290px; border-style: dashed; box-shadow: none; background: transparent; color: var(--muted); }
+.card.next b { display: block; color: var(--text); font-size: 17px; margin-bottom: 2px; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.chip { font-size: 12.5px; padding: 3px 10px; border-radius: 99px; background: var(--chip); color: var(--muted); font-weight: 600; }
+.chip.status { background: var(--accent-soft); color: var(--accent); }
+
+/* game page */
+.crumb { color: var(--muted); font-size: 14px; padding-top: 28px; }
+.crumb a:hover { color: var(--text); }
+.ghero { display: flex; gap: 28px; align-items: center; padding: 28px 0 36px; }
+.ghero > img { width: 128px; height: 128px; border-radius: 28px; box-shadow: var(--shadow); flex: none; }
+.ghero h1 { margin: 0; font-size: 40px; letter-spacing: -0.025em; line-height: 1.1; }
+.ghero p { margin: 6px 0 14px; color: var(--muted); font-size: 18px; }
+.cta { display: flex; gap: 12px; align-items: center; margin-top: 18px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 10px; border-radius: 12px; padding: 10px 18px; font-weight: 600; font-size: 15px; line-height: 1.25; }
+.btn.store { background: var(--text); color: var(--bg); }
+.btn.store small { display: block; font-size: 10.5px; font-weight: 500; opacity: 0.75; letter-spacing: 0.03em; }
+.btn.ghost { border: 1px solid var(--line); background: var(--surface); }
+.btn.ghost:hover { border-color: #cfd2da; }
+.shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.shots img { width: 100%; border-radius: 22px; border: 1px solid var(--line); box-shadow: var(--shadow); display: block; aspect-ratio: 390 / 844; object-fit: cover; }
+.cols { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; padding: 40px 0 64px; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+.box h2 { margin: 0 0 12px; font-size: 18px; }
+.box ul { margin: 0; padding-left: 20px; color: var(--muted); }
+.box li { margin: 6px 0; }
+.box li b { color: var(--text); }
+.faq b { display: block; margin-top: 14px; font-size: 15px; }
+.faq b:first-of-type { margin-top: 0; }
+.faq span { color: var(--muted); font-size: 15px; }
+.link { color: var(--accent); font-weight: 600; }
+.link:hover { text-decoration: underline; }
+
+/* long text (privacy policy) */
+.doc { max-width: 720px; padding: 28px 0 64px; }
+.doc h1 { font-size: 34px; line-height: 1.15; letter-spacing: -0.02em; margin: 8px 0 6px; }
+.doc .date { color: var(--muted); margin: 0 0 28px; }
+.doc h2 { font-size: 19px; margin: 32px 0 8px; }
+.doc p, .doc li { color: #2e323c; }
+.doc a { color: var(--accent); }
+
+/* footer */
+.foot { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.foot .wrap { display: flex; gap: 24px; padding-top: 28px; padding-bottom: 40px; flex-wrap: wrap; }
+.foot a:hover { color: var(--text); }
+.foot .mail { margin-left: auto; }
+
+@media (max-width: 640px) {
+  .top .wrap { gap: 16px; }
+  .top nav { display: none; }
+  .brand img { height: 30px; }
+  .hero { padding: 44px 0 20px; }
+  .hero h1 { font-size: 32px; }
+  .ghero { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .ghero > img { width: 96px; height: 96px; border-radius: 22px; }
+  .ghero h1 { font-size: 32px; }
+  .shots { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin: 0 -24px; padding: 0 24px 8px; }
+  .shots img { width: 62%; flex: none; scroll-snap-align: start; }
+  .cols { grid-template-columns: 1fr; }
+  .doc h1 { font-size: 28px; }
+  .foot .mail { margin-left: 0; }
+}
